@@ -334,6 +334,31 @@ function renderAll() {
     return `${Math.round(cm)} cm`;
   };
 
+  document.getElementById('kpi-bmi-range').textContent = `Healthy: ${fmtW(minHNum)} – ${fmtW(maxHNum)}`;
+  document.getElementById('bmi-detail-text').textContent = `BMI ${m.bmi.toFixed(1)} (${m.bmiCat}) — Healthy range ${fmtW(minHNum)}–${fmtW(maxHNum)}`;
+  document.getElementById('m-ideal').textContent = fmtW(m.ideal);
+  const etaText = state.profile.goal === 'cut'
+    ? '~0.4 kg/wk fat loss (~450 kcal deficit)'
+    : state.profile.goal === 'bulk'
+      ? '~0.27 kg/wk lean gain (+300 kcal surplus)'
+      : 'Weight maintenance (±0 kcal)';
+  document.getElementById('m-eta').textContent = etaText;
+
+  // Render Meal Calorie Log
+  state.mealLog = state.mealLog || [
+    { id: 'm1', name: 'Oats & Whey Breakfast', kcal: 460 },
+    { id: 'm2', name: 'Grilled Chicken Rice Bowl', kcal: 620 },
+  ];
+  const mealTotal = state.mealLog.reduce((a, b) => a + b.kcal, 0);
+  const mealPct = Math.min(100, Math.round((mealTotal / m.targetCalories) * 100));
+  document.getElementById('meal-total-kcal').textContent = mealTotal.toLocaleString();
+  document.getElementById('meal-target-kcal').textContent = m.targetCalories.toLocaleString();
+  document.getElementById('meal-cal-bar').style.width = `${mealPct}%`;
+  const mealList = document.getElementById('meal-log-list');
+  mealList.innerHTML = state.mealLog.length
+    ? [...state.mealLog].reverse().map((ml) => `<div class="log-row"><div><strong>${ml.name}</strong> <span class="muted">&bull; ${ml.kcal} kcal</span></div><button class="del-btn" data-del-meal="${ml.id}">Remove</button></div>`).join('')
+    : '<p class="muted">No meals logged today.</p>';
+
   document.getElementById('dw-label').textContent = fmtW(state.profile.weight);
   document.getElementById('dh-label').textContent = fmtH(state.profile.height);
   document.getElementById('dw-range').value = state.profile.weight;
@@ -576,6 +601,15 @@ document.getElementById('timer-start').addEventListener('click', () => {
       clearInterval(timerInterval);
       timerInterval = null;
       btn.textContent = 'Start Timer';
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = 660;
+        osc.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 260);
+      } catch { /* audio unavailable */ }
       toast('Rest complete — next set!');
     }
   }, 1000);
@@ -618,6 +652,31 @@ document.getElementById('export-csv-btn').addEventListener('click', () => {
   a.download = 'zenfit-weight-history.csv';
   a.click();
   toast('Exported CSV');
+});
+
+// Meal Calorie Quick-Logger
+document.getElementById('meal-log-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('meal-name').value.trim();
+  const kcal = +document.getElementById('meal-kcal').value;
+  state.mealLog = [...(state.mealLog || []), { id: `ml-${Date.now()}`, name, kcal }];
+  save();
+  renderAll();
+  e.target.reset();
+  toast(`Logged ${name} (${kcal} kcal)`);
+});
+document.getElementById('meal-reset-btn').addEventListener('click', () => {
+  state.mealLog = [];
+  save();
+  renderAll();
+  toast('Meal log cleared');
+});
+document.getElementById('meal-log-list').addEventListener('click', (e) => {
+  const id = e.target.dataset.delMeal;
+  if (!id) return;
+  state.mealLog = (state.mealLog || []).filter((x) => String(x.id) !== id);
+  save();
+  renderAll();
 });
 
 document.getElementById('today-date').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });

@@ -241,17 +241,38 @@
               </article>
             </div>
 
-            <!-- 7-Day Weight Trend -->
-            <article class="card">
-              <div class="card-header">
-                <div>
-                  <h2>7-Day Weight Trend</h2>
-                  <p class="muted">Track your weekly trajectory and consistency</p>
+            <!-- Daily Meal Calorie Quick-Log + 7-Day Weight Trend -->
+            <div class="dash-grid">
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2>7-Day Weight Trend</h2>
+                    <p class="muted">Track your weekly trajectory</p>
+                  </div>
+                  <button class="link-btn" data-jump="progress">Log weight &rarr;</button>
                 </div>
-                <button class="link-btn" data-jump="progress">Log weight &rarr;</button>
-              </div>
-              <div class="chart-box" id="overview-weight-chart"></div>
-            </article>
+                <div class="chart-box" id="overview-weight-chart"></div>
+              </article>
+
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2>Meal Calorie Logger</h2>
+                    <p class="muted"><strong id="meal-total-kcal">0</strong> / <span id="meal-target-kcal">2,625</span> kcal consumed</p>
+                  </div>
+                  <button class="btn-ghost" id="meal-reset-btn">Clear</button>
+                </div>
+                <div class="water-progress-track" style="margin:0 0 12px;">
+                  <div class="water-progress-fill" id="meal-cal-bar" style="background:linear-gradient(90deg,#f59e0b,#10b981);"></div>
+                </div>
+                <form id="meal-log-form" class="inline-form" style="margin-bottom:12px;">
+                  <input type="text" id="meal-name" placeholder="Meal (e.g. Paneer Bowl)" required />
+                  <input type="number" id="meal-kcal" min="20" max="3000" placeholder="kcal" style="max-width:92px;" required />
+                  <button type="submit" class="btn-primary">Log</button>
+                </form>
+                <div class="log-list" id="meal-log-list" style="max-height:130px;"></div>
+              </article>
+            </div>
           </section>
 
           <!-- TAB 2: BODY & MACROS CALCULATORS -->
@@ -342,6 +363,7 @@
                     <div class="metric-row"><span>Ideal Weight (Devine)</span><strong id="m-ideal">—</strong></div>
                     <div class="metric-row"><span>Est. Body Fat % (Navy)</span><strong id="m-bf">—</strong></div>
                     <div class="metric-row"><span>Recommended Water Goal</span><strong id="m-rec-water">—</strong></div>
+                    <div class="metric-row"><span>Goal Pace Estimate</span><strong id="m-eta">—</strong></div>
                   </div>
                 </article>
 
