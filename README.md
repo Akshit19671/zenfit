@@ -2,6 +2,7 @@
 
 A responsive, mobile-first fitness web application featuring an interactive **BMI Calculator**, **Daily Calorie Estimator** (Mifflin-St Jeor), and **Water Intake Tracker** with persistent local storage.
 
+**Live Website:** [https://akshit19671.github.io/zenfit/](https://akshit19671.github.io/zenfit/)  
 **Portfolio:** [https://akshit19671.github.io/portfolio/](https://akshit19671.github.io/portfolio/)  
 **Repository:** [https://github.com/Akshit19671/zenfit](https://github.com/Akshit19671/zenfit)
 
