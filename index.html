@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZenFit — Smart Fitness &amp; Hydration Companion</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>ZenFit</span>
+      </div>
+      <nav class="nav">
+        <a href="#bmi">BMI Calculator</a>
+        <a href="#calories">Calorie Estimator</a>
+        <a href="#water">Water Tracker</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <p class="eyebrow">MOBILE-FIRST FITNESS WEB APP</p>
+        <h1>Train smarter. Track daily health in seconds.</h1>
+        <p class="sub">
+          Calculate your Body Mass Index, estimate daily calorie targets, and
+          track your hydration goal with zero friction.
+        </p>
+      </section>
+
+      <section class="grid">
+        <!-- BMI Calculator -->
+        <article id="bmi" class="card">
+          <h2>BMI Calculator</h2>
+          <p class="card-sub">Check your Body Mass Index and health category.</p>
+          <form id="bmi-form" class="form">
+            <label>
+              Weight (kg)
+              <input type="number" id="bmi-weight" min="20" max="300" step="0.1" value="70" required />
+            </label>
+            <label>
+              Height (cm)
+              <input type="number" id="bmi-height" min="100" max="250" step="0.5" value="175" required />
+            </label>
+            <button type="submit" class="btn">Calculate BMI</button>
+          </form>
+          <div id="bmi-result" class="result"></div>
+        </article>
+
+        <!-- Calorie Estimator -->
+        <article id="calories" class="card">
+          <h2>Calorie Estimator</h2>
+          <p class="card-sub">Mifflin-St Jeor daily maintenance &amp; goal calories.</p>
+          <form id="cal-form" class="form">
+            <div class="row">
+              <label>
+                Age
+                <input type="number" id="cal-age" min="12" max="100" value="21" required />
+              </label>
+              <label>
+                Sex
+                <select id="cal-sex">
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </label>
+            </div>
+            <div class="row">
+              <label>
+                Weight (kg)
+                <input type="number" id="cal-weight" min="25" max="250" value="70" required />
+              </label>
+              <label>
+                Height (cm)
+                <input type="number" id="cal-height" min="100" max="250" value="175" required />
+              </label>
+            </div>
+            <label>
+              Activity Level
+              <select id="cal-activity">
+                <option value="1.2">Sedentary (little or no exercise)</option>
+                <option value="1.375">Light (1–3 days/week)</option>
+                <option value="1.55" selected>Moderate (3–5 days/week)</option>
+                <option value="1.725">Active (6–7 days/week)</option>
+              </select>
+            </label>
+            <button type="submit" class="btn">Estimate Calories</button>
+          </form>
+          <div id="cal-result" class="result"></div>
+        </article>
+
+        <!-- Water Intake Tracker -->
+        <article id="water" class="card">
+          <h2>Water Intake Tracker</h2>
+          <p class="card-sub">Daily goal: <strong id="water-goal-label">2500 ml</strong></p>
+          <div class="water-meter">
+            <div id="water-bar" class="water-bar"></div>
+          </div>
+          <p id="water-status" class="water-status">0 ml / 2500 ml (0%)</p>
+          <div class="water-actions">
+            <button type="button" class="btn-outline" data-add="250">+250 ml</button>
+            <button type="button" class="btn-outline" data-add="500">+500 ml</button>
+            <button type="button" class="btn-ghost" id="water-reset">Reset</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Built by Akshit &bull; ZenFit Fitness Web Application</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
