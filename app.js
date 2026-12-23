@@ -316,6 +316,65 @@ function renderAll() {
   document.getElementById('bmi-needle').style.left = `${needlePct}%`;
   document.getElementById('bmi-detail-text').textContent = `BMI ${m.bmi.toFixed(1)} (${m.bmiCat}) — Healthy range ${m.minHealthy}–${m.maxHealthy} kg`;
 
+  // Dashboard Live BMI Metrics
+  const unit = state.unit || 'metric';
+  const hM = state.profile.height / 100;
+  const bmiPrime = (m.bmi / 25).toFixed(2);
+  const ponderal = (state.profile.weight / (hM * hM * hM)).toFixed(1);
+  const whtr = state.profile.waist ? (state.profile.waist / state.profile.height).toFixed(2) : '—';
+  const minHNum = Number(m.minHealthy);
+  const maxHNum = Number(m.maxHealthy);
+
+  const fmtW = (kg) => unit === 'imperial' ? `${(kg * 2.20462).toFixed(1)} lbs` : `${Number(kg).toFixed(1)} kg`;
+  const fmtH = (cm) => {
+    if (unit === 'imperial') {
+      const totalIn = Math.round(cm / 2.54);
+      return `${Math.floor(totalIn / 12)}ft ${totalIn % 12}in`;
+    }
+    return `${Math.round(cm)} cm`;
+  };
+
+  document.getElementById('dw-label').textContent = fmtW(state.profile.weight);
+  document.getElementById('dh-label').textContent = fmtH(state.profile.height);
+  document.getElementById('dw-range').value = state.profile.weight;
+  document.getElementById('dh-range').value = state.profile.height;
+  document.getElementById('imp-lbs').value = (state.profile.weight * 2.20462).toFixed(1);
+  const totalIn = Math.round(state.profile.height / 2.54);
+  document.getElementById('imp-ft').value = Math.floor(totalIn / 12);
+  document.getElementById('imp-in').value = totalIn % 12;
+
+  document.getElementById('metric-weight-wrap').style.display = unit === 'metric' ? 'flex' : 'none';
+  document.getElementById('metric-height-wrap').style.display = unit === 'metric' ? 'flex' : 'none';
+  document.getElementById('imperial-wrap').style.display = unit === 'imperial' ? 'grid' : 'none';
+  document.querySelectorAll('#unit-toggle button').forEach((b) => b.classList.toggle('active', b.dataset.unit === unit));
+
+  document.getElementById('dash-bmi-num').textContent = m.bmi.toFixed(1);
+  const db = document.getElementById('dash-bmi-badge');
+  db.textContent = m.bmiCat;
+  db.className = `badge ${m.bmiClass}`;
+  document.getElementById('dash-bmi-needle').style.left = `${needlePct}%`;
+  document.getElementById('dash-bmi-prime').textContent = bmiPrime;
+  document.getElementById('dash-ponderal').textContent = `${ponderal}`;
+  document.getElementById('dash-ideal').textContent = fmtW(m.ideal);
+  document.getElementById('dash-whtr').textContent = whtr;
+
+  const deltaMsg = m.bmi < 18.5
+    ? `Gain ~${fmtW(minHNum - state.profile.weight)} to enter the healthy range (${fmtW(minHNum)}–${fmtW(maxHNum)}).`
+    : m.bmi > 24.9
+      ? `Lose ~${fmtW(state.profile.weight - maxHNum)} to reach the healthy range (${fmtW(minHNum)}–${fmtW(maxHNum)}).`
+      : `You are inside the healthy range (${fmtW(minHNum)}–${fmtW(maxHNum)}).`;
+  document.getElementById('dash-bmi-advice').textContent = deltaMsg;
+
+  const tiers = [
+    { label: 'Underweight', range: '< 18.5', active: m.bmi < 18.5 },
+    { label: 'Normal Weight', range: '18.5 – 24.9', active: m.bmi >= 18.5 && m.bmi < 25 },
+    { label: 'Overweight', range: '25.0 – 29.9', active: m.bmi >= 25 && m.bmi < 30 },
+    { label: 'Obese (Class I+)', range: '≥ 30.0', active: m.bmi >= 30 },
+  ];
+  document.getElementById('dash-bmi-table').innerHTML = tiers.map((t) =>
+    `<div class="bmi-tier-row ${t.active ? 'active' : ''}"><span>${t.label}</span><span>${t.range}</span></div>`
+  ).join('');
+
   // Sync form inputs
   document.getElementById('p-sex').value = state.profile.sex;
   document.getElementById('p-age').value = state.profile.age;
@@ -360,6 +419,36 @@ document.getElementById('theme-toggle').addEventListener('click', () => {
   save();
   renderAll();
 });
+
+// Dashboard Live BMI Sliders & Unit Toggle
+document.getElementById('unit-toggle').addEventListener('click', (e) => {
+  if (!e.target.dataset.unit) return;
+  state.unit = e.target.dataset.unit;
+  save();
+  renderAll();
+});
+document.getElementById('dw-range').addEventListener('input', (e) => {
+  state.profile.weight = +e.target.value;
+  save();
+  renderAll();
+});
+document.getElementById('dh-range').addEventListener('input', (e) => {
+  state.profile.height = +e.target.value;
+  save();
+  renderAll();
+});
+const syncImperial = () => {
+  const lbs = +document.getElementById('imp-lbs').value || 154;
+  const ft = +document.getElementById('imp-ft').value || 5;
+  const inches = +document.getElementById('imp-in').value || 0;
+  state.profile.weight = Number((lbs / 2.20462).toFixed(1));
+  state.profile.height = Math.round((ft * 12 + inches) * 2.54);
+  save();
+  renderAll();
+};
+document.getElementById('imp-lbs').addEventListener('change', syncImperial);
+document.getElementById('imp-ft').addEventListener('change', syncImperial);
+document.getElementById('imp-in').addEventListener('change', syncImperial);
 
 // Profile Form
 document.getElementById('goal-selector').addEventListener('click', (e) => {

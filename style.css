@@ -459,7 +459,28 @@ input:focus, select:focus { border-color: var(--accent); }
 }
 .toast.show { opacity: 1; transform: translateY(0); }
 
+/* Dashboard Live BMI Hero */
+.bmi-hero-card { border-color: color-mix(in srgb, var(--accent) 28%, var(--border)); }
+.unit-toggle { display: inline-grid; grid-template-columns: 1fr 1fr; min-width: 220px; }
+.bmi-dash-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: center; }
+.bmi-controls { display: flex; flex-direction: column; gap: 16px; }
+.slider-row { display: flex; flex-direction: column; gap: 6px; }
+.slider-head { display: flex; justify-content: space-between; font-size: 0.88rem; }
+.slider-head strong { color: var(--accent); font-weight: 700; }
+.slider-row input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+.imperial-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.bmi-stat-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.mini-metric { padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; }
+.mini-metric span { color: var(--muted); }
+.mini-metric strong { color: var(--text); font-weight: 700; }
+.bmi-big-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.bmi-big-num { font-size: 2.8rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
+.bmi-class-table { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.bmi-tier-row { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 8px; background: var(--surface-2); font-size: 0.76rem; color: var(--muted); border: 1px solid transparent; }
+.bmi-tier-row.active { border-color: var(--accent); color: var(--text); font-weight: 700; background: color-mix(in srgb, var(--accent) 12%, var(--surface-2)); }
+
 @media (max-width: 1024px) {
+  .bmi-dash-grid { grid-template-columns: 1fr; }
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
   .dash-grid, .two-col { grid-template-columns: 1fr; }
 }

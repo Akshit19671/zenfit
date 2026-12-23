@@ -130,6 +130,66 @@
               </article>
             </div>
 
+            <!-- LIVE INTERACTIVE BMI & HEALTH METRICS (RIGHT ON DASHBOARD) -->
+            <article class="card bmi-hero-card">
+              <div class="card-header">
+                <div>
+                  <h2>Live BMI &amp; Body Composition Metrics</h2>
+                  <p class="muted">Adjust your height &amp; weight right here — updates every dashboard metric instantly</p>
+                </div>
+                <div class="segmented unit-toggle" id="unit-toggle" role="group" aria-label="Unit system">
+                  <button type="button" data-unit="metric" class="active">Metric (kg/cm)</button>
+                  <button type="button" data-unit="imperial">Imperial (lb/ft)</button>
+                </div>
+              </div>
+
+              <div class="bmi-dash-grid">
+                <div class="bmi-controls">
+                  <div class="slider-row" id="metric-weight-wrap">
+                    <div class="slider-head"><span>Weight</span><strong id="dw-label">70.0 kg</strong></div>
+                    <input type="range" id="dw-range" min="35" max="160" step="0.5" value="70" />
+                  </div>
+                  <div class="slider-row" id="metric-height-wrap">
+                    <div class="slider-head"><span>Height</span><strong id="dh-label">175 cm</strong></div>
+                    <input type="range" id="dh-range" min="130" max="220" step="1" value="175" />
+                  </div>
+                  <div class="imperial-inputs" id="imperial-wrap" style="display:none;">
+                    <label><span>Weight (lbs)</span><input type="number" id="imp-lbs" min="75" max="380" step="0.5" value="154" /></label>
+                    <label><span>Height (ft)</span><input type="number" id="imp-ft" min="4" max="7" value="5" /></label>
+                    <label><span>Height (in)</span><input type="number" id="imp-in" min="0" max="11" value="9" /></label>
+                  </div>
+                  <div class="bmi-stat-chips">
+                    <div class="mini-metric"><span>BMI Prime</span><strong id="dash-bmi-prime">0.91</strong></div>
+                    <div class="mini-metric"><span>Ponderal Index</span><strong id="dash-ponderal">13.1</strong></div>
+                    <div class="mini-metric"><span>Ideal (Devine)</span><strong id="dash-ideal">70.7 kg</strong></div>
+                    <div class="mini-metric"><span>Waist/Height</span><strong id="dash-whtr">0.46</strong></div>
+                  </div>
+                </div>
+
+                <div class="bmi-visual">
+                  <div class="bmi-big-row">
+                    <div>
+                      <span class="muted" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;">Calculated BMI</span>
+                      <div class="bmi-big-num" id="dash-bmi-num">22.9</div>
+                    </div>
+                    <span class="badge badge-emerald" id="dash-bmi-badge" style="font-size:0.82rem;padding:5px 12px;">Normal Weight</span>
+                  </div>
+                  <div class="bmi-gauge" style="margin:14px 0 8px;">
+                    <div class="bmi-track">
+                      <span class="seg-under"></span>
+                      <span class="seg-norm"></span>
+                      <span class="seg-over"></span>
+                      <span class="seg-obese"></span>
+                      <div class="bmi-needle" id="dash-bmi-needle"></div>
+                    </div>
+                    <div class="bmi-labels"><span>15</span><span>18.5</span><span>25</span><span>30</span><span>40</span></div>
+                  </div>
+                  <p class="muted" id="dash-bmi-advice" style="margin-bottom:10px;"></p>
+                  <div class="bmi-class-table" id="dash-bmi-table"></div>
+                </div>
+              </div>
+            </article>
+
             <div class="dash-grid">
               <!-- Hydration Ring Widget -->
               <article class="card">
