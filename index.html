@@ -1,116 +1,436 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ZenFit — Smart Fitness &amp; Hydration Companion</title>
+    <title>ZenFit — Personal Fitness &amp; Nutrition OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header class="topbar">
-      <div class="brand">
-        <span class="dot"></span>
-        <span>ZenFit</span>
+    <div class="app-shell">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+          <div class="brand">
+            <div class="brand-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="brand-name">ZenFit</div>
+              <div class="brand-tag">Fitness OS v2.0</div>
+            </div>
+          </div>
+
+          <nav class="nav-list" aria-label="Main navigation">
+            <button class="nav-item active" data-tab="overview">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              <span>Dashboard</span>
+            </button>
+            <button class="nav-item" data-tab="calculators">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+              <span>Body &amp; Macros</span>
+            </button>
+            <button class="nav-item" data-tab="hydration">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              <span>Hydration</span>
+            </button>
+            <button class="nav-item" data-tab="workouts">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>
+              <span>Workouts</span>
+            </button>
+            <button class="nav-item" data-tab="progress">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span>Progress Log</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="profile-chip">
+            <div class="avatar">A</div>
+            <div class="profile-info">
+              <div class="profile-name" id="sidebar-goal-label">Recomp Plan</div>
+              <div class="profile-meta" id="sidebar-streak">7-day active streak</div>
+            </div>
+          </div>
+          <a href="https://akshit19671.github.io/portfolio/" class="sidebar-link" target="_blank" rel="noreferrer">
+            Portfolio &rarr;
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Area -->
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-btn mobile-only" id="menu-btn" aria-label="Toggle Menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div>
+              <h1 class="page-title" id="page-title">Dashboard</h1>
+              <p class="page-date" id="today-date"></p>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <button class="pill-btn" id="quick-water-btn" title="Quick add 250ml water">
+              +250 ml Water
+            </button>
+            <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle Light / Dark theme">
+              <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="content">
+          <!-- TAB 1: DASHBOARD OVERVIEW -->
+          <section class="tab-panel active" id="tab-overview">
+            <div class="kpi-grid">
+              <article class="card kpi-card">
+                <div class="kpi-head">
+                  <span class="kpi-label">Body Mass Index</span>
+                  <span class="badge badge-cyan" id="kpi-bmi-badge">Normal</span>
+                </div>
+                <div class="kpi-value" id="kpi-bmi">22.9</div>
+                <div class="kpi-sub" id="kpi-bmi-range">Healthy range: 56.7 – 76.3 kg</div>
+              </article>
+
+              <article class="card kpi-card">
+                <div class="kpi-head">
+                  <span class="kpi-label">Daily Calorie Target</span>
+                  <span class="badge badge-emerald" id="kpi-goal-badge">Maintain</span>
+                </div>
+                <div class="kpi-value"><span id="kpi-calories">2,625</span> <small>kcal</small></div>
+                <div class="kpi-sub" id="kpi-bmr">BMR: 1,694 kcal/day</div>
+              </article>
+
+              <article class="card kpi-card">
+                <div class="kpi-head">
+                  <span class="kpi-label">Hydration Today</span>
+                  <span class="badge badge-blue" id="kpi-water-pct">0%</span>
+                </div>
+                <div class="kpi-value"><span id="kpi-water">0</span> <small>/ <span id="kpi-water-goal">2,750</span> ml</small></div>
+                <div class="kpi-sub" id="kpi-water-left">2,750 ml remaining</div>
+              </article>
+
+              <article class="card kpi-card">
+                <div class="kpi-head">
+                  <span class="kpi-label">Workout Completion</span>
+                  <span class="badge badge-amber" id="kpi-workout-badge">Push Day</span>
+                </div>
+                <div class="kpi-value"><span id="kpi-workout-done">0</span> <small>/ <span id="kpi-workout-total">5</span></small></div>
+                <div class="kpi-sub">Sets tracked in local storage</div>
+              </article>
+            </div>
+
+            <div class="dash-grid">
+              <!-- Hydration Ring Widget -->
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2>Hydration Progress</h2>
+                    <p class="muted">Real-time daily intake ring</p>
+                  </div>
+                  <button class="link-btn" data-jump="hydration">Open log &rarr;</button>
+                </div>
+                <div class="ring-layout">
+                  <div class="ring-wrap">
+                    <svg viewBox="0 0 180 180" class="progress-ring">
+                      <defs>
+                        <linearGradient id="waterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#22d3ee" />
+                          <stop offset="100%" stop-color="#10b981" />
+                        </linearGradient>
+                      </defs>
+                      <circle cx="90" cy="90" r="74" class="ring-bg" />
+                      <circle cx="90" cy="90" r="74" class="ring-fg" id="overview-water-ring" />
+                    </svg>
+                    <div class="ring-center">
+                      <div class="ring-pct" id="overview-ring-pct">0%</div>
+                      <div class="ring-sub" id="overview-ring-ml">0 ml</div>
+                    </div>
+                  </div>
+                  <div class="quick-adds">
+                    <button class="btn-outline" data-water-add="250">+250 ml Glass</button>
+                    <button class="btn-outline" data-water-add="500">+500 ml Bottle</button>
+                    <button class="btn-outline" data-water-add="750">+750 ml Shaker</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Macro Breakdown Donut -->
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2>Daily Macro Targets</h2>
+                    <p class="muted" id="overview-macro-sub">Balanced maintenance split</p>
+                  </div>
+                  <button class="link-btn" data-jump="calculators">Adjust &rarr;</button>
+                </div>
+                <div class="macro-layout">
+                  <svg viewBox="0 0 160 160" class="macro-donut" id="macro-donut"></svg>
+                  <div class="macro-legend" id="macro-legend"></div>
+                </div>
+              </article>
+            </div>
+
+            <!-- 7-Day Weight Trend -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>7-Day Weight Trend</h2>
+                  <p class="muted">Track your weekly trajectory and consistency</p>
+                </div>
+                <button class="link-btn" data-jump="progress">Log weight &rarr;</button>
+              </div>
+              <div class="chart-box" id="overview-weight-chart"></div>
+            </article>
+          </section>
+
+          <!-- TAB 2: BODY & MACROS CALCULATORS -->
+          <section class="tab-panel" id="tab-calculators">
+            <div class="two-col">
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2>Biometric Profile</h2>
+                    <p class="muted">Updates BMI, TDEE, macros, and ideal weight live</p>
+                  </div>
+                </div>
+                <form id="profile-form" class="form-grid">
+                  <label>
+                    <span>Sex</span>
+                    <select id="p-sex">
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Age (years)</span>
+                    <input type="number" id="p-age" min="12" max="100" value="21" required />
+                  </label>
+                  <label>
+                    <span>Weight (kg)</span>
+                    <input type="number" id="p-weight" min="30" max="250" step="0.1" value="70" required />
+                  </label>
+                  <label>
+                    <span>Height (cm)</span>
+                    <input type="number" id="p-height" min="120" max="240" step="0.5" value="175" required />
+                  </label>
+                  <label class="span-2">
+                    <span>Activity Level</span>
+                    <select id="p-activity">
+                      <option value="1.2">Sedentary — desk job, little exercise</option>
+                      <option value="1.375">Light — training 1–3 days/week</option>
+                      <option value="1.55" selected>Moderate — training 3–5 days/week</option>
+                      <option value="1.725">Active — intense training 6–7 days/week</option>
+                      <option value="1.9">Athlete — physical job or twice daily</option>
+                    </select>
+                  </label>
+                  <label class="span-2">
+                    <span>Primary Goal</span>
+                    <div class="segmented" id="goal-selector">
+                      <button type="button" data-goal="cut">Fat Loss (-450)</button>
+                      <button type="button" data-goal="maintain" class="active">Maintain</button>
+                      <button type="button" data-goal="bulk">Lean Bulk (+300)</button>
+                    </div>
+                  </label>
+                  <label>
+                    <span>Waist (cm) <small class="muted">(optional BF%)</small></span>
+                    <input type="number" id="p-waist" min="45" max="160" step="0.5" value="81" />
+                  </label>
+                  <label>
+                    <span>Neck (cm) <small class="muted">(optional BF%)</small></span>
+                    <input type="number" id="p-neck" min="25" max="60" step="0.5" value="38" />
+                  </label>
+                  <div class="span-2">
+                    <button type="submit" class="btn-primary">Save Profile &amp; Recalculate</button>
+                  </div>
+                </form>
+              </article>
+
+              <div class="stack">
+                <article class="card">
+                  <h2>BMI Spectrum Gauge</h2>
+                  <p class="muted" id="bmi-detail-text"></p>
+                  <div class="bmi-gauge">
+                    <div class="bmi-track">
+                      <span class="seg-under"></span>
+                      <span class="seg-norm"></span>
+                      <span class="seg-over"></span>
+                      <span class="seg-obese"></span>
+                      <div class="bmi-needle" id="bmi-needle"></div>
+                    </div>
+                    <div class="bmi-labels">
+                      <span>15</span>
+                      <span>18.5</span>
+                      <span>25</span>
+                      <span>30</span>
+                      <span>40</span>
+                    </div>
+                  </div>
+                  <div class="metric-rows">
+                    <div class="metric-row"><span>BMR (Basal Metabolic Rate)</span><strong id="m-bmr">—</strong></div>
+                    <div class="metric-row"><span>TDEE (Maintenance)</span><strong id="m-tdee">—</strong></div>
+                    <div class="metric-row"><span>Ideal Weight (Devine)</span><strong id="m-ideal">—</strong></div>
+                    <div class="metric-row"><span>Est. Body Fat % (Navy)</span><strong id="m-bf">—</strong></div>
+                    <div class="metric-row"><span>Recommended Water Goal</span><strong id="m-rec-water">—</strong></div>
+                  </div>
+                </article>
+
+                <article class="card">
+                  <h2>Target Macros &amp; Meal Split</h2>
+                  <div class="macro-bars" id="calc-macro-bars"></div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: HYDRATION -->
+          <section class="tab-panel" id="tab-hydration">
+            <div class="two-col">
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2>Hydration Tracker</h2>
+                    <p class="muted">Log beverages and customize your daily goal</p>
+                  </div>
+                  <button class="btn-ghost" id="water-reset-btn">Reset Today</button>
+                </div>
+
+                <div class="hydration-hero">
+                  <div class="hydration-big"><span id="hyd-current">0</span> ml</div>
+                  <div class="muted">of <span id="hyd-goal">2750</span> ml goal (<span id="hyd-pct">0%</span>)</div>
+                  <div class="water-progress-track">
+                    <div class="water-progress-fill" id="hyd-bar"></div>
+                  </div>
+                </div>
+
+                <div class="preset-grid">
+                  <button class="preset-btn" data-water-add="200"><span>Small Cup</span><strong>+200 ml</strong></button>
+                  <button class="preset-btn" data-water-add="250"><span>Glass</span><strong>+250 ml</strong></button>
+                  <button class="preset-btn" data-water-add="500"><span>Bottle</span><strong>+500 ml</strong></button>
+                  <button class="preset-btn" data-water-add="750"><span>Gym Shaker</span><strong>+750 ml</strong></button>
+                </div>
+
+                <form id="custom-water-form" class="inline-form">
+                  <input type="number" id="custom-water-ml" min="50" max="3000" step="50" placeholder="Custom ml (e.g. 350)" required />
+                  <button type="submit" class="btn-primary">Add</button>
+                </form>
+
+                <div class="goal-editor">
+                  <label for="water-goal-input">Daily Goal (ml)</label>
+                  <input type="number" id="water-goal-input" min="1000" max="6000" step="100" value="2750" />
+                  <button class="btn-outline" id="save-water-goal">Update Goal</button>
+                </div>
+              </article>
+
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2>Today&apos;s Drink Log</h2>
+                    <p class="muted">Timestamped intake entries</p>
+                  </div>
+                </div>
+                <div class="log-list" id="water-log-list"></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- TAB 4: WORKOUTS & REST TIMER -->
+          <section class="tab-panel" id="tab-workouts">
+            <div class="two-col">
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2>Training Split</h2>
+                    <p class="muted">Check off exercises as you complete your sets</p>
+                  </div>
+                  <div class="split-tabs" id="split-tabs">
+                    <button class="chip active" data-split="push">Push</button>
+                    <button class="chip" data-split="pull">Pull</button>
+                    <button class="chip" data-split="legs">Legs</button>
+                    <button class="chip" data-split="cardio">Cardio</button>
+                  </div>
+                </div>
+
+                <div class="exercise-list" id="exercise-list"></div>
+
+                <form id="add-exercise-form" class="inline-form" style="margin-top: 14px;">
+                  <input type="text" id="new-ex-name" placeholder="Add exercise (e.g. Lateral Raises)" required />
+                  <input type="text" id="new-ex-sets" placeholder="3×12" style="max-width: 90px;" required />
+                  <button type="submit" class="btn-primary">Add</button>
+                </form>
+              </article>
+
+              <article class="card timer-card">
+                <h2>Rest Timer</h2>
+                <p class="muted">Stay disciplined between working sets</p>
+                <div class="timer-display" id="timer-display">01:00</div>
+                <div class="preset-row">
+                  <button class="chip" data-timer="30">30s</button>
+                  <button class="chip active" data-timer="60">60s</button>
+                  <button class="chip" data-timer="90">90s</button>
+                  <button class="chip" data-timer="120">2m</button>
+                </div>
+                <div class="timer-controls">
+                  <button class="btn-primary" id="timer-start">Start Timer</button>
+                  <button class="btn-outline" id="timer-reset">Reset</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- TAB 5: PROGRESS LOG -->
+          <section class="tab-panel" id="tab-progress">
+            <div class="two-col">
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2>Log Body Weight</h2>
+                    <p class="muted">Build a real history trend stored locally</p>
+                  </div>
+                </div>
+                <form id="weight-log-form" class="form-grid">
+                  <label>
+                    <span>Date</span>
+                    <input type="date" id="w-date" required />
+                  </label>
+                  <label>
+                    <span>Weight (kg)</span>
+                    <input type="number" id="w-val" min="30" max="250" step="0.1" required />
+                  </label>
+                  <div class="span-2">
+                    <button type="submit" class="btn-primary">Save Entry</button>
+                  </div>
+                </form>
+                <div class="chart-box" id="progress-weight-chart" style="margin-top: 22px;"></div>
+              </article>
+
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2>Recorded Entries</h2>
+                    <p class="muted">Latest measurements</p>
+                  </div>
+                  <button class="btn-ghost" id="export-csv-btn">Export CSV</button>
+                </div>
+                <div class="log-list" id="weight-log-list"></div>
+              </article>
+            </div>
+          </section>
+        </main>
       </div>
-      <nav class="nav">
-        <a href="#bmi">BMI Calculator</a>
-        <a href="#calories">Calorie Estimator</a>
-        <a href="#water">Water Tracker</a>
-      </nav>
-    </header>
+    </div>
 
-    <main class="container">
-      <section class="hero">
-        <p class="eyebrow">MOBILE-FIRST FITNESS WEB APP</p>
-        <h1>Train smarter. Track daily health in seconds.</h1>
-        <p class="sub">
-          Calculate your Body Mass Index, estimate daily calorie targets, and
-          track your hydration goal with zero friction.
-        </p>
-      </section>
-
-      <section class="grid">
-        <!-- BMI Calculator -->
-        <article id="bmi" class="card">
-          <h2>BMI Calculator</h2>
-          <p class="card-sub">Check your Body Mass Index and health category.</p>
-          <form id="bmi-form" class="form">
-            <label>
-              Weight (kg)
-              <input type="number" id="bmi-weight" min="20" max="300" step="0.1" value="70" required />
-            </label>
-            <label>
-              Height (cm)
-              <input type="number" id="bmi-height" min="100" max="250" step="0.5" value="175" required />
-            </label>
-            <button type="submit" class="btn">Calculate BMI</button>
-          </form>
-          <div id="bmi-result" class="result"></div>
-        </article>
-
-        <!-- Calorie Estimator -->
-        <article id="calories" class="card">
-          <h2>Calorie Estimator</h2>
-          <p class="card-sub">Mifflin-St Jeor daily maintenance &amp; goal calories.</p>
-          <form id="cal-form" class="form">
-            <div class="row">
-              <label>
-                Age
-                <input type="number" id="cal-age" min="12" max="100" value="21" required />
-              </label>
-              <label>
-                Sex
-                <select id="cal-sex">
-                  <option value="male">Male</option>
-                  <option value="female">Female</option>
-                </select>
-              </label>
-            </div>
-            <div class="row">
-              <label>
-                Weight (kg)
-                <input type="number" id="cal-weight" min="25" max="250" value="70" required />
-              </label>
-              <label>
-                Height (cm)
-                <input type="number" id="cal-height" min="100" max="250" value="175" required />
-              </label>
-            </div>
-            <label>
-              Activity Level
-              <select id="cal-activity">
-                <option value="1.2">Sedentary (little or no exercise)</option>
-                <option value="1.375">Light (1–3 days/week)</option>
-                <option value="1.55" selected>Moderate (3–5 days/week)</option>
-                <option value="1.725">Active (6–7 days/week)</option>
-              </select>
-            </label>
-            <button type="submit" class="btn">Estimate Calories</button>
-          </form>
-          <div id="cal-result" class="result"></div>
-        </article>
-
-        <!-- Water Intake Tracker -->
-        <article id="water" class="card">
-          <h2>Water Intake Tracker</h2>
-          <p class="card-sub">Daily goal: <strong id="water-goal-label">2500 ml</strong></p>
-          <div class="water-meter">
-            <div id="water-bar" class="water-bar"></div>
-          </div>
-          <p id="water-status" class="water-status">0 ml / 2500 ml (0%)</p>
-          <div class="water-actions">
-            <button type="button" class="btn-outline" data-add="250">+250 ml</button>
-            <button type="button" class="btn-outline" data-add="500">+500 ml</button>
-            <button type="button" class="btn-ghost" id="water-reset">Reset</button>
-          </div>
-        </article>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <p>Built by Akshit &bull; ZenFit Fitness Web Application</p>
-    </footer>
-
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="app.js"></script>
   </body>
 </html>
